@@ -1,0 +1,17 @@
+git checkout -b initialisation_branch
+
+git status
+
+git add .
+
+git commit -m "initialisation"
+
+git push -u origin initialisation_branch
+
+git checkout main
+
+git pull origin main
+
+git merge initialisation_branch
+
+

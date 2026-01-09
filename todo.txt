@@ -1,0 +1,124 @@
+Fonctionnalite :
+    -compagnie aerienne :
+        -il y plusieurs avions 
+
+        -chaque avion a sa capacite 
+
+        -vol defini  a l aeroport de l embarquement et son aeroport de debarquement 
+
+        -un vol peut etre effectue par plusieurs avions 
+
+        -un  vol peut etre effectue plusieurs fois dans la journee 
+
+        -un vol peut etre effectuee sur plusieurs jours 
+
+
+
+    Fonctionnalite :
+        -un client veut acheter des places pour regarder des places pour un vol de Aeroport de TNR a l aeroport de Nosy Be pour le 12 janvier a 12 h  
+
+
+
+--------------------------------------------
+CONCEPTION 5 guidee :
+    base.txt:
+    sujet.txt:
+
+
+Système de réservation de billets d'avion. Voici les étapes à suivre :
+
+    []Modélisation des données (entités JPA) basées sur les fonctionnalités décrites.
+
+        [] Flight : pour représenter un vol (avec aéroport de départ, aéroport d'arrivée, heure de départ, heure d'arrivée, etc.)
+                    
+             id,
+            flightNumber,
+            departureAirport (référence à Airport),
+            arrivalAirport (Airport),
+            scheduledDepartureTime,
+            scheduledArrivalTime,
+            duration,
+            etc.
+
+        []FlightInstance : pour représenter une occurrence spécifique d'un vol (car un vol peut être effectué plusieurs fois, par exemple chaque jour à la même heure).
+            id, 
+            flight (référence à Flight),
+            date,
+            actualDepartureTime,
+            actualArrivalTime,
+            status (SCHEDULED, DELAYED, CANCELLED, etc.)
+
+        []AircraftAssignment : pour lier un FlightInstance à un avion (car un vol peut être effectué par différents avions).
+            AircraftAssignment :
+
+            id,
+             
+            flightInstance (référence à FlightInstance),
+            
+            airplane (référence à Airplane),
+             assignmentDate (ou peut-être intégré dans FlightInstance si on suppose un avion par FlightInstance)
+
+        [] Client (ou Passenger) : pour représenter le client qui achète le billet.
+
+
+            id,
+            firstName,
+            lastName,
+            email, 
+            phone,
+             etc.
+
+        [] Booking : pour représenter la réservation (qui peut contenir plusieurs billets).
+            id,
+            bookingReference (unique),
+            bookingDate, 
+            client (référence à Client),
+             totalAmount,
+              status (CONFIRMED, CANCELLED, etc.)
+
+        [] Ticket : pour représenter un billet pour un siège spécifique sur un FlightInstance.
+
+        *AircraftSeat ( sièges d'un avion) <-> Ticket <-> AircraftSeat <-> FlightInstance.
+        * !! un AircraftSeat <-> avion. Or  FlightInstance <-> un avion. <->   connaître les sièges disponibles via l'avion assigné.
+        * Cependant, il faut aussi gérer la disponibilité des sièges pour chaque vol. L'entité AircraftSeat a un champ isAvailable, mais cela indique la disponibilité générale du siège (par exemple, si le siège est en état de fonctionnement). Pour la disponibilité par vol, nous devons avoir une table qui indique si un siège <-> FlightInstance donné.
+        *Nous pourrions avoir une entité SeatAvailability qui lie un <-> FlightInstance, un AircraftSeat et un statut (disponible, réservé, etc.). Mais une autre approche est de considérer que chaque Ticket représente l'occupation d'un siège pour un FlightInstance. Ainsi, pour savoir si un siège est disponible pour un FlightInstance, on vérifie qu'il n'existe pas de Ticket pour ce siège et ce FlightInstance.
+
+    []Création des repositories pour chaque entité.
+
+    []Création des services avec la logique métier.
+
+    []Création des contrôleurs (REST et/ou MVC) pour exposer les fonctionnalités.
+
+    [] Création des vues (si on continue avec JSP) pour l'interface utilisateur.
+
+
+
+
+-------------------------------
+
+donnee statique 
+[OK] Accueil :	
+	[OK] barre de recherche vol : 
+		.depart vers arrivee 
+	[OK] boutton OK  -> page hafa 
+
+[] controller lien /vols/ :     
+    [] <->/webapp/flight/flight
+    [] <-> filtre vols(depart,arrive) ok    
+	
+[] page :
+	[] Disponibilite	
+		-[] Date et heure + avion disponible amin izay fotoana izay 
+		-firy ny siege dispo 
+		-choix bediabe 
+	
+	[] Reserver :	
+		[] formulaire 
+			[]nombre siege reserve 
+			[] classe ;economique  ,1 er classe 
+			[]confirmation :
+				-boutton : formulaire :
+					-h/mn/S date 
+			   
+		
+	
